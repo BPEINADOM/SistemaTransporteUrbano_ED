@@ -39,12 +39,12 @@ public class TreeNode {
     }
 
     // Agregar un nodo hijo a la lista de hijos
-    public void addChill(TreeNode child) {
+    public void addChild(TreeNode child) {
         children.add(child);
     }
 
     // Elimina un nodo hijo de la lista
-    public boolean removeChill(TreeNode child) {
+    public boolean removeChild(TreeNode child) {
         return children.remove(child);
     }
 
