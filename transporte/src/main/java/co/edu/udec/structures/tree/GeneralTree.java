@@ -1,5 +1,8 @@
 package co.edu.udec.structures.tree;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import co.edu.udec.model.ElementoJerarquico;
 
 public class GeneralTree {
@@ -129,4 +132,62 @@ public class GeneralTree {
 
         return null;
     }
+
+    // Obtiene los elementos hijos de un nodo consultado
+    public List<ElementoJerarquico> obtenerHijos(String id) {
+
+        TreeNode node = buscarNodo(id);
+
+        List<ElementoJerarquico> children = new ArrayList<>();
+
+        // Si el nodo existe obtiene los datos de sus hijos
+        if (node != null) {
+            for (TreeNode child : node.getChildren()) {
+                children.add(child.getData());
+            }
+        }
+
+        return children;
+
+    }
+
+    // Obtiene el elemento padre de un nodo
+    public ElementoJerarquico obtenerPadre(String id) {
+
+        if (root.getData().getId().equals(id)) {
+            return null;
+        }
+
+        TreeNode parent = obtenerPadreNodo(root, id);
+
+        return parent != null ? parent.getData() : null;
+
+    }
+
+    // Calcula el nivel de un elemento dentro del arbol
+    public int obtenerNivel(String id) {
+        return obtenerNivelRecursivo(root, id, 0);
+    }
+
+    // Realiza la busqueda recursiva del nivel de un elemento
+    private int obtenerNivelRecursivo(TreeNode current, String id, int level) {
+
+        if (current.getData().getId().equals(id)) {
+            return level;
+        }
+
+        // Busca el elemento en los hijos
+        for (TreeNode child : current.getChildren()) {
+
+            int result = obtenerNivelRecursivo(child, id, level + 1);
+
+            if (result != 1) {
+                return result;
+            }
+        }
+
+        return -1;
+
+    }
+    
 }
