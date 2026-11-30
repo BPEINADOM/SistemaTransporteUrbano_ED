@@ -1,7 +1,9 @@
 package co.edu.udec.structures.tree;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Queue;
 
 import co.edu.udec.model.ElementoJerarquico;
 
@@ -190,4 +192,81 @@ public class GeneralTree {
 
     }
     
+    // Calcula la altura del arbol general
+    public int obtenerAltura() {
+        return obtenerAlturaRecursiva(root);
+    }
+
+    // Calcula recursivamente la altura de un nodo
+    private int obtenerAlturaRecursiva(TreeNode current) {
+
+        if (!current.hasChildren()) {
+            return 0;
+        }
+
+        int maxAltura = 0;
+
+        // Calcula la altura de cada hijo
+        for (TreeNode child : current.getChildren()) {
+
+            int alturaHijo = obtenerAlturaRecursiva(child);
+
+            if (alturaHijo > maxAltura) {
+                maxAltura = alturaHijo;
+            }
+
+        }
+
+        return maxAltura + 1;
+
+    }
+
+    // Realiza un recorrido DFS en preorden
+    public List<ElementoJerarquico> recorridoDFS() {
+
+        List<ElementoJerarquico> resultado = new ArrayList<>();
+
+        recorridoDFSRecursivo(root, resultado);
+
+        return resultado;
+
+    }
+
+    // Implementa el recorrido DFS mediante recursividad
+    private void recorridoDFSRecursivo(TreeNode current, List<ElementoJerarquico> resultado) {
+
+        resultado.add(current.getData());
+
+        for (TreeNode child : current.getChildren()) {
+            recorridoDFSRecursivo(child, resultado);
+        }
+
+    }
+
+    // Realiza un recorrido BFS por niveles
+    public List<ElementoJerarquico> recorridoBFS() {
+
+        List<ElementoJerarquico> resultado = new ArrayList<>();
+
+        // La cola almacena los nodos pendientes de visitar
+        Queue<TreeNode> cola = new ArrayDeque<>();
+
+        cola.offer(root);
+
+        // El recorrido continua mientras existan nodos pendientes
+        while (!cola.isEmpty()) {
+
+            TreeNode current = cola.poll();
+
+            resultado.add(current.getData());
+
+            // Agrega todos sus hijos al final de la cola
+            for (TreeNode child : current.getChildren()) {
+                cola.offer(child);
+            }
+        }
+
+        return resultado;
+        
+    }
 }
