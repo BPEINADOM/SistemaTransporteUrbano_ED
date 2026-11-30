@@ -73,4 +73,60 @@ public class GeneralTree {
         // Si ninguna rama contiene el identificador, no existe
         return null;
     }
+
+    // Modifica el elemento almacenado en un noto existente
+    public boolean modificar(String id, ElementoJerarquico newData) {
+
+        TreeNode node = buscarNodo(id);
+
+        // Comprueba que el nodo exista y que el nuevo dato tenga el mismo identificador
+        if (node == null || newData == null || !id.equals(newData.getId())) {
+            return false;
+        }
+
+        node.setData(newData);
+
+        return true;
+
+    }
+
+    // Elimina un elemento del arbol si no tiene hijos
+    public boolean eliminar(String id) {
+
+        // No podemos eliminar la raiz
+        if (root.getData().getId().equals(id)) {
+            return false;
+        }
+
+        TreeNode node = buscarNodo(id);
+
+        // Comprueba que el nodo exista y no tenga hijos
+        if (node == null || node.hasChildren()) {
+            return false;
+        }
+
+        TreeNode parent = obtenerPadreNodo(root, id);
+
+        return parent != null && parent.removeChild(node);
+    }
+
+    // Busca recursivamente al padre de un nodo
+    private TreeNode obtenerPadreNodo(TreeNode current, String id) {
+
+        for (TreeNode child : current.getChildren()) {
+
+            // Si uno de los hijos coincide, el nodo actual es su padre
+            if (child.getData().getId().equals(id)) {
+                return current;
+            }
+
+            TreeNode result = obtenerPadreNodo(child, id);
+
+            if (result != null) {
+                return result;
+            }
+        }
+
+        return null;
+    }
 }
