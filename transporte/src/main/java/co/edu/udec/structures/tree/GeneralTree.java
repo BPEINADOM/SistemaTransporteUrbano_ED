@@ -267,6 +267,47 @@ public class GeneralTree {
         }
 
         return resultado;
+
+    }
+
+    // Muestra la estructura completa del arbol en consola
+    public void mostrarArbol() {
+
+        if (root == null) {
+            System.out.println("El arbol esta vacio");
+            return;
+        }
+
+        // Imprime el elemento raiz sin ramificaciones
+        System.out.println(root.getData().getNombre());
+
+        mostrarArbolRecursivo(root, "");
+
+    }
+
+    // Construye recursivamente la representacion visual del arbol
+    private void mostrarArbolRecursivo(TreeNode current, String prefix) {
+
+        List<TreeNode> children = current.getChildren();
+
+        // Recorre los hijos para representar cada ramificacion
+        for (int i = 0; i < children.size(); i++) {
+            
+            TreeNode child = children.get(i);
+
+            boolean isLast = (i == children.size() - 1);
+
+            // Selecciona el simbolo correspondiente
+            String connector = isLast ? "└── " : "├── ";
+
+            System.out.println(prefix + connector + child.getData().getNombre());
+
+            // Determina la indentacion de los siguientes niveles
+            String newPrefix = prefix + (isLast ? "    " : "│   ");
+
+            mostrarArbolRecursivo(child, newPrefix);
+
+        }
         
     }
 }
