@@ -183,7 +183,7 @@ public class GeneralTree {
 
             int result = obtenerNivelRecursivo(child, id, level + 1);
 
-            if (result != 1) {
+            if (result != -1) {
                 return result;
             }
         }
