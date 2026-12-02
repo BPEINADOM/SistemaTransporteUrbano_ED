@@ -137,4 +137,51 @@ public class Graph {
 
     }
 
+    // Elimina la conexion bidireccional entre dos estaciones
+    public boolean eliminarConexion(String origen, String destino) {
+
+        // Comprueba que ambas estaciones existan
+        if (!existeVertice(origen) || !existeVertice(destino)) {
+            return false;
+        }
+
+        // Comprueba que exista una conexion directa
+        if (!existeConexion(origen, destino)) {
+            return false;
+        }
+
+        // Elimina la conexion en ambas direcciones
+        adjacencyList.get(origen).removeIf(
+            conexion -> conexion.getDestino().equals(destino)
+        );
+
+        adjacencyList.get(destino).removeIf(
+            conexion -> conexion.getDestino().equals(origen)
+        );
+
+        return true;
+
+    }
+
+    // Elimina una estacion y todas sus conexiones
+    public boolean eliminarVertice(String id) {
+
+        // Comprueba que la estacion exista
+        if (!existeVertice(id)) {
+            return false;
+        }
+
+        // Elimina las referencias a esta estacion en los demas vertices
+        for (List<Edge> conexiones : adjacencyList.values()) {
+            conexiones.removeIf(
+                conexion -> conexion.getDestino().equals(id)
+            );
+        }
+
+        adjacencyList.remove(id);
+
+        return true;
+
+    }
+
 }
