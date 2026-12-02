@@ -225,4 +225,42 @@ public class Graph {
         return recorrido;
         
     }
+
+    // Recorre el grafo utilizando busqueda en profundidad (DFS)
+    public List<String> recorridoDFS(String inicio) {
+
+        List<String> recorrido = new ArrayList<>();
+
+        Set<String> visitados = new HashSet<>();
+
+        if (!existeVertice(inicio)) {
+            return recorrido;
+        }
+
+        // Inicia el recorrido desde la estacion indicada
+        recorridoDFSRecursivo(inicio, visitados, recorrido);
+
+        return recorrido;
+
+    }
+
+    // Metodo auxiliar que realiza el recorrido DFS recursivamente
+    private void recorridoDFSRecursivo(String actual, Set<String> visitados, List<String> recorrido) {
+
+        // Marca la estacion actual como visitada
+        visitados.add(actual);
+
+        // Agrega la estacio al resultado
+        recorrido.add(actual);
+
+        // Explora todos sus vecinos
+        for (String vecino : obtenerVecinos(actual)) {
+
+            if (!visitados.contains(vecino)) {
+                recorridoDFSRecursivo(vecino, visitados, recorrido);
+            }
+
+        }
+    }
+    
 }
