@@ -2,6 +2,7 @@ package co.edu.udec.structures.graph;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -221,7 +222,69 @@ public class GraphTest {
 
         assertEquals(-1, grafo.obtenerDistancia("E01", "E05"));
         assertEquals(-1, grafo.obtenerDistancia("E99", "E01"));
-        
+
     }
 
+    // Comprueba que se obtengan correctamente los vecinos de una estacion
+    @Test
+    void debeObtenerLosVecinosDeUnaEstacion() {
+
+        List<String> vecinos = grafo.obtenerVecinos("E01");
+
+        assertEquals(2, vecinos.size());
+        assertTrue(vecinos.contains("E02"));
+        assertTrue(vecinos.contains("E03"));
+
+    }
+
+    // Comprueba que una estacion inexistente no tenga vecinos
+    @Test
+    void debeDevolverListaVaciaParaEstacionInexistente() {
+
+        List<String> vecinos = grafo.obtenerVecinos("E99");
+
+        assertNotNull(vecinos);
+        assertTrue(vecinos.isEmpty());
+
+    }
+
+    // Comprueba que una estacion aislada tenga una lista vacia de vecinos
+    @Test
+    void debeDevolverListaVaciaParaEstacionAislada() {
+
+        List<String> vecinos = grafo.obtenerVecinos("E05");
+
+        assertTrue(vecinos.isEmpty());
+
+    }
+
+    // Comprueba el grado de diferentes estaciones
+    @Test
+    void debeObtenerElGradoDeUnaEstacion() {
+
+        assertEquals(2, grafo.obtenerGrado("E01"));
+        assertEquals(3, grafo.obtenerGrado("E02"));
+        assertEquals(0, grafo.obtenerGrado("E05"));
+
+    }
+
+    // Comprueba que una estacion inexistente devuelva -1 como grado
+    @Test
+    void debeDevolverMenosUnoParaGradoDeEstacionInexistente() {
+
+        assertEquals(-1, grafo.obtenerGrado("E99"));
+
+    }
+
+    // Comprueba las distancias de diferentes conexiones
+    @Test
+    void debeObtenerDistanciasCorrectamente() {
+
+        assertEquals(2.0, grafo.obtenerDistancia("E01", "E02"), 0.0001);
+        assertEquals(1.0, grafo.obtenerDistancia("E01", "E03"), 0.0001);
+        assertEquals(0.5, grafo.obtenerDistancia("E03", "E02"), 0.0001);
+        assertEquals(2.0, grafo.obtenerDistancia("E02", "E04"), 0.0001);
+
+    }
+    
 }
