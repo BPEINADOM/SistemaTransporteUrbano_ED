@@ -1,11 +1,14 @@
 package co.edu.udec.structures.graph;
 
+import java.util.AbstractMap;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.Queue;
 import java.util.Set;
 
@@ -262,5 +265,123 @@ public class Graph {
 
         }
     }
-    
+
+    // Encuentra el camino de menor distancia entre dos estaciones utilizando Dijkstra
+    public List<String> caminoMasCorto(String origen, String destino) {
+
+        List<String> camino = new ArrayList<>();
+
+        // Comprueba que ambas estaciones existan
+        if (!existeVertice(origen) || !existeVertice(destino)) {
+            return camino;
+        }
+
+        Map<String, Double> distancias = new HashMap<>();
+
+        Map<String, String> anteriores = new HashMap<>();
+
+        // Procesa primero la estacion con menor distancia acumulada
+        PriorityQueue<Map.Entry<String, Double>> pendientes = new PriorityQueue<>(
+            Comparator.comparingDouble(Map.Entry::getValue)
+        );
+
+        // Inicializa todas las distancias como infinitas
+        for (String vertice : adjacencyList.keySet()) {
+            distancias.put(vertice, Double.POSITIVE_INFINITY);
+        }
+
+        // La distancia desde el origen hasta si mismo es cero
+        distancias.put(origen, 0.0);
+
+        pendientes.offer(
+            new AbstractMap.SimpleEntry<>(origen, 0.0)
+        );
+
+        // Procesa las estaciones pendientes
+        while (!pendientes.isEmpty()) {
+
+            Map.Entry<String, Double> actual = pendientes.poll();
+
+            String estacionActual = actual.getKey();
+            double distanciaActual = actual.getValue();
+
+            // Ignora entradas antiguas de la cola
+            if (distanciaActual > distancias.get(estacionActual)) {
+                continue;
+            }
+
+            // Si llegamos al destino, ya tenemos su distancia monima
+            if (estacionActual.equals(destino)) {
+                break;
+            }
+
+            // Examina las conexiones de la estacion actual
+            for (Edge conexion : adjacencyList.get(estacionActual)) {
+
+                String vecino = conexion.getDestino();
+
+                // Calcula la distancia acumulada hasta el vecino.
+                double nuevaDistancia = distanciaActual + conexion.getDistancia();
+
+                // Actualiza si encontramos un camino mas corto
+                if (nuevaDistancia < distancias.get(vecino)) {
+
+                    distancias.put(vecino, nuevaDistancia);
+                    anteriores.put(vecino, estacionActual);
+
+                    pendientes.offer(new AbstractMap.SimpleEntry<>(vecino, nuevaDistancia));
+
+                }
+
+            }
+        }
+
+        // Si el destino continúa con distancia infinita, no hay camino
+        if (distancias.get(destino) == Double.POSITIVE_INFINITY) {
+            return camino;
+        }
+
+        // Reconstruye el camino desde el destino hasta el origen
+        String actual = destino;
+
+        while (actual != null) {
+            camino.add(0, actual);
+
+            if (actual.equals(origen)) {
+                break;
+            }
+
+            actual = anteriores.get(actual);
+        }
+
+        return camino;
+
+    }
+
+    // Calcula la distancia total de un camino existente en el grafo
+    public double obtenerDistanciaCamino(List<String> camino) {
+
+        if (camino == null || camino.isEmpty()) {
+            return -1;
+        }
+
+        double distanciaTotal = 0;
+
+        // Examina cada par consecutivo de estaciones
+        for (int i = 0; i < camino.size() - 1; i++) {
+
+            double distancia = obtenerDistancia(camino.get(i), camino.get(i + 1));
+
+            // Comprueba que exista la conexión.
+            if (distancia < 0) {
+                return -1;
+            }
+
+            distanciaTotal += distancia;
+
+        }
+
+        return distanciaTotal;
+        
+    }
 }
