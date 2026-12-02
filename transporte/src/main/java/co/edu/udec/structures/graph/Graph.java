@@ -89,5 +89,52 @@ public class Graph {
 
         return false;
     }
-    
+
+    // Obtiene las estaciones conectadas directamente con una estacion
+    public List<String> obtenerVecinos(String id) {
+
+        List<String> vecinos = new ArrayList<>();
+
+        if (!existeVertice(id)) {
+            return vecinos;
+        }
+
+        // Recorre las conexiones y obtiene sus destinos
+        for (Edge conexion : adjacencyList.get(id)) {
+            vecinos.add(conexion.getDestino());
+        }
+
+        return vecinos;
+
+    }
+
+    // Obtiene la cantidad de conexiones directas de una estacion
+    public int obtenerGrado(String id) {
+
+        if (!existeVertice(id)) {
+            return -1;
+        }
+
+        return adjacencyList.get(id).size();
+
+    }
+
+    // Consulta la distancia de una conexion directa
+    public double obtenerDistancia(String origen, String destino) {
+
+        if (!existeVertice(origen) || !existeVertice(destino)) {
+            return -1;
+        }
+
+        for (Edge conexion : adjacencyList.get(origen)) {
+
+            if (conexion.getDestino().equals(destino)) {
+                return conexion.getDistancia();
+            }
+        }
+
+        return -1;
+
+    }
+
 }
