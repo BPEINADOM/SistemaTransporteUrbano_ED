@@ -1,6 +1,7 @@
 package co.edu.udec.structures.graph;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -89,5 +90,61 @@ public class GraphTest {
         assertEquals(0.0, grafo.obtenerDistanciaCamino(camino), 0.0001);
 
     }
-    
+
+    // Comprueba que se puede registrar una nueva estacion
+    @Test
+    void debeAgregarUnVerticeCorrectamente() {
+
+        assertTrue(grafo.agregarVertice("E06"));
+        assertTrue(grafo.existeVertice("E06"));
+
+    }
+
+    // Comprueba que no se permiten identificadores duplicados
+    @Test
+    void noDebeAgregarVerticesDuplicados() {
+
+        assertFalse(grafo.agregarVertice("E01"));
+
+        // El grafo debe conservar el vertice original
+        assertTrue(grafo.existeVertice("E01"));
+
+    }
+
+    // Comprueba que no se permiten identificadores invalidos
+    @Test
+    void noDebeAgregarVerticesConIdentificadoresInvalidos() {
+
+        assertFalse(grafo.agregarVertice(null));
+        assertFalse(grafo.agregarVertice(""));
+        assertFalse(grafo.agregarVertice("   "));
+
+    }
+
+    // Comprueba que se pueden consultar los vertices registrados
+    @Test
+    void debeObtenerTodosLosVertices() {
+
+        List<String> vertices = List.copyOf(grafo.obtenerVertices());
+
+        assertEquals(5, vertices.size());
+
+        assertTrue(vertices.contains("E01"));
+        assertTrue(vertices.contains("E02"));
+        assertTrue(vertices.contains("E03"));
+        assertTrue(vertices.contains("E04"));
+        assertTrue(vertices.contains("E05"));
+
+    }
+
+    // Comprueba que consultar un vertice inexistente devuelva false
+    @Test
+    void debeDetectarVerticesInexistentes() {
+
+        assertFalse(grafo.existeVertice("E99"));
+        assertFalse(grafo.existeVertice(null));
+        
+    }
+
+
 }
