@@ -8,7 +8,7 @@ package co.edu.udec.model;
 
 public class Edge {
 
-    public String destino;
+    private String destino;
     private double distancia;
 
     public Edge(String destino, double distancia) {
