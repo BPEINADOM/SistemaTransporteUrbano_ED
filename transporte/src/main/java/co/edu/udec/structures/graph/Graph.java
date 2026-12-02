@@ -43,4 +43,51 @@ public class Graph {
         return new HashSet<>(adjacencyList.keySet());
     }
     
+    // Conecta dos estaciones mediante una conexion bidireccional
+    public boolean agregarConexion(String origen, String destino, double distancia) {
+
+        if (!existeVertice(origen) || !existeVertice(destino)) {
+            return false;
+        }
+
+        // Evita conectar una estación consigo misma
+        if (origen.equals(destino)) {
+            return false;
+        }
+
+        // La distancia debe ser positiva.
+        if (distancia <= 0 || !Double.isFinite(distancia)) {
+            return false;
+        }
+
+        if (existeConexion(origen, destino)) {
+            return false;
+        }
+
+        // Registra la conexion en ambas direcciones
+        adjacencyList.get(origen).add(new Edge(destino, distancia));
+        adjacencyList.get(destino).add(new Edge(origen, distancia));
+
+        return true;
+
+    }
+
+    // Comprueba si dos estaciones tienen una conexion directa
+    public boolean existeConexion(String origen, String destino) {
+
+        // Si alguna estacion no existe, no puede haber conexion
+        if (!existeVertice(origen) || !existeVertice(destino)) {
+            return false;
+        }
+
+        // Busca el destino dentro de las conexiones del origen
+        for (Edge conexion : adjacencyList.get(origen)) {
+            if (conexion.getDestino().equals(destino)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+    
 }
