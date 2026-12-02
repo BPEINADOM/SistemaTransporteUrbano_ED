@@ -143,8 +143,85 @@ public class GraphTest {
 
         assertFalse(grafo.existeVertice("E99"));
         assertFalse(grafo.existeVertice(null));
-        
+
     }
 
+    // Comprueba que una conexion se registre en ambas direcciones
+    @Test
+    void debeAgregarConexionBidireccional() {
+
+        assertTrue(grafo.existeConexion("E01", "E02"));
+        assertTrue(grafo.existeConexion("E02", "E01"));
+
+    }
+
+    // Comprueba que no se permiten conexiones duplicados
+    @Test
+    void noDebeAgregarConexionesDuplicadas() {
+
+        assertFalse(grafo.agregarConexion("E01", "E02", 2.0));
+
+        // La conexion original debe conservar su distancia
+        assertEquals(2.0, grafo.obtenerDistancia("E01", "E02"), 0.0001);
+
+    }
+
+    // Comprueba que no se puedan conectar estaciones inexistentes
+    @Test
+    void noDebeConectarEstacionesInexistentes() {
+
+        assertFalse(grafo.agregarConexion("E01", "E99", 3.0));
+        assertFalse(grafo.agregarConexion("E99", "E01", 3.0));
+
+    }
+
+    // Comprueba que no se permita conectar una estacion consigo misma
+    @Test
+    void noDebePermitirConexionesConsigoMismo() {
+
+        assertFalse(grafo.agregarConexion("E01", "E01", 2.0));
+        assertFalse(grafo.existeConexion("E01", "E01"));
+
+    }
+
+    // Comprueba que las distancias sean positivas y validas
+    @Test
+    void noDebePermitirDistanciasInvalidas() {
+
+        assertFalse(grafo.agregarConexion("E01", "E05", 0));
+        assertFalse(grafo.agregarConexion("E01", "E05", -2.0));
+        assertFalse(grafo.agregarConexion("E01", "E05", Double.NaN));
+        assertFalse(grafo.agregarConexion("E01", "E05", Double.POSITIVE_INFINITY));
+
+        assertFalse(grafo.existeConexion("E01", "E05"));
+    }
+
+    // Comprueba la consulta de conexiones existentes e inexistentes
+    @Test
+    void debeConsultarCorrectamenteLasConexiones() {
+
+        assertTrue(grafo.existeConexion("E01", "E02"));
+        assertFalse(grafo.existeConexion("E01", "E05"));
+        assertFalse(grafo.existeConexion("E99", "E01"));
+
+    }
+
+    // Comprueba que la distancia sea igual en ambas direcciones
+    @Test
+    void debeConservarLaDistanciaEnAmbasDirecciones() {
+
+        assertEquals(2.0, grafo.obtenerDistancia("E01", "E02"), 0.0001);
+        assertEquals(2.0, grafo.obtenerDistancia("E02", "E01"), 0.0001);
+
+    }
+
+    // Comprueba el resultado cuando no existe una conexion
+    @Test
+    void debeIndicarCuandoNoExisteUnaDistancia() {
+
+        assertEquals(-1, grafo.obtenerDistancia("E01", "E05"));
+        assertEquals(-1, grafo.obtenerDistancia("E99", "E01"));
+        
+    }
 
 }
