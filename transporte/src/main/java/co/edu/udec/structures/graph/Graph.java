@@ -1,10 +1,12 @@
 package co.edu.udec.structures.graph;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Queue;
 import java.util.Set;
 
 import co.edu.udec.model.Edge;
@@ -184,4 +186,43 @@ public class Graph {
 
     }
 
+    // Recorre el grafo utilizando busqueda en anchura (BFS)
+    public List<String> recorridoBFS(String inicio) {
+
+        // Almacena el resultado del recorrido
+        List<String> recorrido = new ArrayList<>();
+
+        if (!existeVertice(inicio)) {
+            return recorrido;
+        }
+
+        // La cola controla el orden de visita
+        Queue<String> cola = new ArrayDeque<>();
+
+        Set<String> visitados = new HashSet<>();
+
+        cola.offer(inicio);
+        visitados.add(inicio);
+
+        // Continúa mientras existan estaciones pendientes.
+        while (!cola.isEmpty()) {
+            
+            String actual = cola.poll();
+
+            recorrido.add(actual);
+
+            // Explora sus estaciones vecinas
+            for (String vecino : obtenerVecinos(actual)) {
+
+                if (!visitados.contains(vecino)) {
+                    visitados.add(vecino);
+                    cola.offer(vecino);
+                }
+
+            }
+        }
+
+        return recorrido;
+        
+    }
 }
