@@ -366,4 +366,94 @@ public class GraphTest {
 
     }
 
+    // Comprueba el recorrido BFS desde una estacion inicial
+    @Test
+    void debeRealizarRecorridoBFS() {
+
+        List<String> recorrido = grafo.recorridoBFS("E01");
+
+        assertEquals(
+            List.of("E01", "E02", "E03", "E04"),
+            recorrido
+        );
+
+    }
+
+    // Comprueba que BFS no visite estaciones aisladas
+    @Test
+    void bfsNoDebeVisitarEstacionesDesconectadas() {
+
+        List<String> recorrido = grafo.recorridoBFS("E01");
+
+        assertFalse(recorrido.contains("E05"));
+        assertEquals(4, recorrido.size());
+
+    }
+
+    // Comprueba BFS cuando la estacion inicial no existe
+    @Test
+    void bfsDebeDevolverListaVaciaSiElInicioNoExiste() {
+
+        List<String> recorrido = grafo.recorridoBFS("E99");
+
+        assertNotNull(recorrido);
+        assertTrue(recorrido.isEmpty());
+
+    }
+
+    // Comprueba que BFS funcione con una estacion aislada
+    @Test
+    void bfsDebeRecorrerUnaEstacionAislada() {
+
+        List<String> recorrido = grafo.recorridoBFS("E05");
+
+        assertEquals(List.of("E05"), recorrido);
+
+    }
+
+    // Comprueba el recorrido DFS desde una estacion inicial
+    @Test
+    void debeRealizarRecorridoDFS() {
+
+        List<String> recorrido = grafo.recorridoDFS("E01");
+
+        assertEquals(
+            List.of("E01", "E02", "E03", "E04"),
+            recorrido
+        );
+
+    }
+
+    // Comprueba que DFS no visite estaciones aisladas
+    @Test
+    void dfsNoDebeVisitarEstacionesDesconectadas() {
+
+        List<String> recorrido = grafo.recorridoDFS("E01");
+
+        assertFalse(recorrido.contains("E05"));
+        assertEquals(4, recorrido.size());
+
+    }
+
+    // Comprueba DFS cuando la estacion inicial no existe
+    @Test
+    void dfsDebeDevolverListaVaciaSiElInicioNoExiste() {
+
+        List<String> recorrido = grafo.recorridoDFS("E99");
+
+        assertNotNull(recorrido);
+        assertTrue(recorrido.isEmpty());
+
+    }
+
+    // Comprueba que DFS funcione con una estacion aislada
+    @Test
+    void dfsDebeRecorrerUnaEstacionAislada() {
+
+        List<String> recorrido = grafo.recorridoDFS("E05");
+
+        assertEquals(List.of("E05"), recorrido);
+
+    }
+    
 }
