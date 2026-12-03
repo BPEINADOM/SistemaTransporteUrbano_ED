@@ -286,5 +286,84 @@ public class GraphTest {
         assertEquals(2.0, grafo.obtenerDistancia("E02", "E04"), 0.0001);
 
     }
-    
+
+    // Comprueba que una conexion se elimine en ambas direcciones
+    @Test
+    void debeEliminarConexionBidireccional() {
+
+        assertTrue(grafo.eliminarConexion("E01", "E02"));
+
+        assertFalse(grafo.existeConexion("E01", "E02"));
+        assertFalse(grafo.existeConexion("E02", "E01"));
+
+    }
+
+    // Comprueba que no se pueda eliminar una conexion inexistente
+    @Test
+    void noDebeEliminarConexionesInexistentes() {
+
+        assertFalse(grafo.eliminarConexion("E01", "E05"));
+        assertFalse(grafo.eliminarConexion("E99", "E01"));
+
+    }
+
+    // Comprueba que eliminar una conexion no afecte otras conexiones
+    @Test
+    void debeConservarLasDemasConexionesAlEliminarUna() {
+
+        grafo.eliminarConexion("E01", "E02");
+
+        assertTrue(grafo.existeConexion("E01", "E03"));
+        assertTrue(grafo.existeConexion("E02", "E03"));
+        assertTrue(grafo.existeConexion("E02", "E04"));
+
+    }
+
+    // Comprueba que se pueda eliminar una estacion
+    @Test
+    void debeEliminarVerticeCorrectamente() {
+
+        assertTrue(grafo.eliminarVertice("E03"));
+
+        assertFalse(grafo.existeVertice("E03"));
+
+    }
+
+    // Comprueba que al eliminar un vertice desaparezcan todas sus conexiones
+    @Test
+    void debeEliminarTodasLasConexionesDelVerticeEliminado() {
+
+        grafo.eliminarVertice("E02");
+
+        assertFalse(grafo.existeConexion("E01", "E02"));
+        assertFalse(grafo.existeConexion("E03", "E02"));
+        assertFalse(grafo.existeConexion("E02", "E04"));
+
+        assertTrue(grafo.existeVertice("E01"));
+        assertTrue(grafo.existeVertice("E03"));
+        assertTrue(grafo.existeVertice("E04"));
+
+    }
+
+    // Comprueba que no se pueda eliminar un vertice inexistente
+    @Test
+    void noDebeEliminarVerticesInexistentes() {
+
+        assertFalse(grafo.eliminarVertice("E99"));
+
+    }
+
+    // Comprueba que los vecinos se actualicen despues de eliminar un vertice
+    @Test
+    void debeActualizarVecinosDespuesDeEliminarVertice() {
+
+        grafo.eliminarVertice("E02");
+
+        List<String> vecinos = grafo.obtenerVecinos("E01");
+
+        assertEquals(1, vecinos.size());
+        assertTrue(vecinos.contains("E03"));
+
+    }
+
 }
