@@ -86,4 +86,28 @@ public class SistemaTransporteService {
             
     }
 
+    // Registra una conexion bidireccional entre dos estaciones
+    public boolean registrarConexion(String idOrigen, String idDestino, double distancia) {
+
+        // Validar que las identificaciones sean correctas
+        if (idOrigen == null || idDestino == null || idOrigen.isBlank() || idDestino.isBlank()) {
+            return false;
+        }
+
+        ElementoJerarquico origen = arbol.buscar(idOrigen);
+        ElementoJerarquico destino = arbol.buscar(idDestino);
+
+        if (!(origen instanceof Estacion) || !(destino instanceof Estacion)) {
+            return false;
+        }
+
+        // Comprobar que ambas estaciones tambien existan como vertices
+        if (!grafo.existeVertice(idOrigen) || !grafo.existeVertice(idDestino)) {
+            return false;
+        }
+
+        return grafo.agregarConexion(idOrigen, idDestino, distancia);
+
+    }
+
 }
