@@ -154,4 +154,56 @@ public class SistemaTransporteServiceTest {
 
     }
 
+    // Comprueba que se pueda conectar correctamente dos estaciones existentes
+    @Test
+    void debeRegistrarUnaConexionEntreEstaciones() {
+
+        assertTrue(servicio.registrarConexion("E01", "E05", 4.5));
+
+        assertTrue(servicio.getGrafo().existeConexion("E01", "E05"));
+        assertTrue(servicio.getGrafo().existeConexion("E05", "E01"));
+
+        assertEquals(4.5, servicio.getGrafo().obtenerDistancia("E01", "E05"), 0.0001);
+
+        assertTrue(servicio.estanSincronizadas());
+
+    }
+
+    // Comprueba que no se permita conectar una estacion consigo misma
+    @Test
+    void noDebeRegistrarUnaConexionConsigoMisma() {
+        assertFalse(servicio.registrarConexion("E01", "E01", 2.0));
+    }
+
+    // Comprueba que no se permita conectar estaciones que no existen
+    @Test
+    void noDebeRegistrarUnaConexionConEstacionesInexistentes() {
+        assertFalse(servicio.registrarConexion("E01", "E99", 2.0));
+        assertFalse(servicio.registrarConexion("E99", "E01", 2.0));
+    }
+
+    // Comprueba que no se permita registrar una conexion duplicada
+    @Test
+    void noDebeRegistrarUnaConexionDuplicada() {
+        assertFalse(servicio.registrarConexion("E01", "E02", 3.0));
+    }
+
+    // Comprueba que las distancias invalidas sean rechazadas
+    @Test
+    void noDebeRegistrarDistanciasInvalidas() {
+        assertFalse(servicio.registrarConexion("E01", "E02", 0));
+        assertFalse(servicio.registrarConexion("E01", "E02", -2.5));
+        assertFalse(servicio.registrarConexion("E01", "E02", Double.NaN));
+        assertFalse(servicio.registrarConexion("E01", "E02", Double.POSITIVE_INFINITY));
+    }
+
+    // Comprueba que no se acepten identificadores nulos o vacios
+    @Test
+    void noDebeRegistrarUnaConexionConIdentificadoresInvalidos() {
+        assertFalse(servicio.registrarConexion(null, "E02", 2.0));
+        assertFalse(servicio.registrarConexion("E01", null, 2.0));
+        assertFalse(servicio.registrarConexion("", "E02", 2.0));
+        assertFalse(servicio.registrarConexion("E01", "   ", 2.0));
+    }
+
 }
