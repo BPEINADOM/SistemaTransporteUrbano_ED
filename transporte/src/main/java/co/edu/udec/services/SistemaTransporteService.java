@@ -2,6 +2,7 @@ package co.edu.udec.services;
 
 import co.edu.udec.model.ElementoJerarquico;
 import co.edu.udec.model.Estacion;
+import co.edu.udec.model.Zona;
 import co.edu.udec.structures.graph.Graph;
 import co.edu.udec.structures.tree.GeneralTree;
 
@@ -52,9 +53,37 @@ public class SistemaTransporteService {
             if (!(elemento instanceof Estacion)) {
                 return false;
             }
+
         }
 
         return true;
 
     }
+
+    // Registra una nueva estacion en el arbol y en el grafo
+    public boolean registrarEstacion(Estacion estacion, String idZona) {
+
+        // Validar que los datos recibidos sean correctos
+        if (estacion == null || idZona == null || idZona.isBlank()) {
+            return false;
+        }
+
+        ElementoJerarquico zona = arbol.buscar(idZona);
+
+        // Comprobar que el identificador corresponda a una zona
+        if (!(zona instanceof Zona)) {
+            return false;
+        }
+
+        // Evita identificadores duplicados en cualquiera de las dos estructuras
+        if (arbol.buscar(estacion.getId()) != null || grafo.existeVertice(estacion.getId())) {
+            return false;
+        }
+
+        arbol.insertar(estacion, idZona);
+
+        return grafo.agregarVertice(estacion.getId());
+            
+    }
+
 }
