@@ -1,0 +1,60 @@
+package co.edu.udec.services;
+
+import co.edu.udec.model.ElementoJerarquico;
+import co.edu.udec.model.Estacion;
+import co.edu.udec.structures.graph.Graph;
+import co.edu.udec.structures.tree.GeneralTree;
+
+/**
+ * Coordina las estructuras de datos del sistema de transporte.
+ *
+ * Mantiene integrados el arbol jerarquico y el grafo
+ * de conexiones entre estaciones.
+ */
+public class SistemaTransporteService {
+
+    private final GeneralTree arbol;
+    private final Graph grafo;
+
+    public SistemaTransporteService() {
+        this.arbol = ArbolTransporteFactory.crearArbol();
+        this.grafo = RedTransporteFactory.crearGrafo();
+    }
+
+    // Permite consultar el arbol jerarquico
+    public GeneralTree getArbol() {
+        return arbol;
+    }
+
+    // Permite consultar el grafo de conexiones
+    public Graph getGrafo() {
+        return grafo;
+    }
+
+    // Comprueba que todas las estaciones del arbol tambien esten registrados como vertices
+    public boolean estanSincronizadas() {
+
+        // Revisar las estaciones registradas en el arbol
+        for (ElementoJerarquico elemento : arbol.recorridoBFS()) {
+
+            if (elemento instanceof Estacion) {
+                if (!grafo.existeVertice(elemento.getId())) {
+                    return false;
+                }
+            }
+        }
+
+        // Revisar que cada vertice del grafo tenga una estacion correspondiente en el arbol
+        for (String id : grafo.obtenerVertices()) {
+
+            ElementoJerarquico elemento = arbol.buscar(id);
+
+            if (!(elemento instanceof Estacion)) {
+                return false;
+            }
+        }
+
+        return true;
+
+    }
+}
