@@ -750,4 +750,52 @@ public class SistemaTransporteServiceTest {
 
     }
 
+    // Comprobaciones de la validacion de la rutas
+
+    @Test
+    void debeValidarRutaNorteCentro() {
+        assertTrue(servicio.validarRuta("R01"));
+    }
+
+    @Test
+    void debeValidarRutaCentroSur() {
+        assertTrue(servicio.validarRuta("R02"));
+    }
+
+    @Test
+    void debeValidarRutaNorteSur() {
+        assertTrue(servicio.validarRuta("R03"));
+    }
+
+    // Comprobar rechazar una ruta inexistente
+    @Test
+    void debeRechazarRutaInexistente() {
+        assertFalse(servicio.validarRuta("R99"));
+    }
+
+    // Comprobar que un valor nulo en una ruta debe ser invalido
+    @Test
+    void debeRechazarIdentificadorNuloAlValidarRuta() {
+        assertFalse(servicio.validarRuta(null));
+    }
+
+    // Comprobar una ruta con una conexion inexistente debe ser invalida
+    @Test
+    void debeRechazarRutaConConexionInexistente() {
+
+        Ruta ruta = servicio.buscarRuta("R01");
+
+        // Buscar la estacion Crespo en el sistema
+        Estacion crespo = servicio.buscarEstacion("E02");
+
+        // Eliminar Crespo de la secuencia de la ruta
+        ruta.eliminarEstacion(crespo);
+
+        // La ruta ahora intenta conectar E01 directamente con E05
+        assertFalse(servicio.validarRuta("R01"));
+
+    }
+
+    
+
 }
