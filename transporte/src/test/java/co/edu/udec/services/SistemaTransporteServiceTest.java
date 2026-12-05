@@ -360,7 +360,96 @@ public class SistemaTransporteServiceTest {
         var estaciones = servicio.obtenerEstaciones();
 
         assertTrue(estaciones.stream().allMatch(Estacion.class::isInstance));
-        
+
+    }
+
+    // Comprobar que se pueden consultar los vecinos en una estacion
+    @Test
+    void debeObtenerLosVecinosDeUnaEstacion() {
+
+        var vecinos = servicio.obtenerVecinos("E02");
+
+        assertEquals(3, vecinos.size());
+
+        assertTrue(vecinos.contains("E01"));
+        assertTrue(vecinos.contains("E03"));
+        assertTrue(vecinos.contains("E05"));
+
+    }
+
+    // Comprobar que una estacion sin conexiones devuelva una lista vacia
+    @Test
+    void debeDevolverListaVaciaParaUnaEstacionAislada() {
+
+        Estacion nueva = new Estacion(
+            "E13",
+            "Estación aislada",
+            "Sector de prueba",
+            true
+        );
+
+        assertTrue(servicio.registrarEstacion(nueva, "Z01"));
+
+        assertTrue(servicio.obtenerVecinos("E13").isEmpty());
+
+    }
+
+    // Comprobar que una estacion inexistente no tenga vecinos
+    @Test
+    void debeDevolverListaVaciaParaUnaEstacionInexistente() {
+        assertTrue(servicio.obtenerVecinos("E99").isEmpty());
+    }
+
+    // Comprobar que se pueda identificar una conexion directa entre estaciones
+    @Test
+    void debeDetectarEstacionesConectadas() {
+        assertTrue(servicio.estanConectadas("E01", "E02"));
+        assertTrue(servicio.estanConectadas("E02", "E01"));
+    }
+
+    // Comprobar que se detecte cuando dos estaciones no tienen conexion directa
+    @Test
+    void debeDetectarEstacionesNoConectadas() {
+        assertFalse(servicio.estanConectadas("E01", "E12"));
+    }
+
+    // Comprobar que no se consideren conectadas estaciones inexistentes
+    @Test
+    void noDebeConsiderarConectadasEstacionesInexistentes() {
+        assertFalse(servicio.estanConectadas("E01", "E99"));
+        assertFalse(servicio.estanConectadas("E99", "E01"));
+    }
+
+    // Comprobar que se obtenga correctamente el grado de una estacion
+    @Test
+    void debeObtenerElGradoDeUnaEstacion() {
+        assertEquals(1, servicio.obtenerGradosEstacion("E01"));
+        assertEquals(3, servicio.obtenerGradosEstacion("E02"));
+        assertEquals(4, servicio.obtenerGradosEstacion("E05"));
+        assertEquals(5, servicio.obtenerGradosEstacion("E08"));
+    }
+
+    // Comprobar que una estacion aislada tenga grado cero
+    @Test
+    void unaEstacionAisladaDebeTenerGradoCero() {
+
+        Estacion nueva = new Estacion(
+            "E13",
+            "Estacion aislada",
+            "Sector de prueba",
+            true
+        );
+
+        assertTrue(servicio.registrarEstacion(nueva, "Z01"));
+
+        assertEquals(0, servicio.obtenerGradosEstacion("E13"));
+
+    }
+
+    // Comprobar que una estacion inexistente devuelva -1 como grado
+    @Test
+    void debeDevolverMenosUnoParaUnaEstacionInexistente() {
+        assertEquals(-1, servicio.obtenerGradosEstacion("E99"));
     }
 
 }
