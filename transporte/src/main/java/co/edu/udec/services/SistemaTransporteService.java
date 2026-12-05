@@ -338,4 +338,44 @@ public class SistemaTransporteService {
 
     }
 
+    // Valida que una ruta tenga estaciones existentes y conexiones validas entre estaciones consecutivas
+    public boolean validarRuta(String id) {
+
+        // Buscar la ruta por su identificador
+        Ruta ruta = buscarRuta(id);
+
+        // Comprobar que la ruta exista
+        if (ruta == null) {
+            return false;
+        }
+
+        List<Estacion> estaciones = ruta.getEstaciones();
+
+        // Una ruta necesita al menos dos estaciones
+        if (estaciones.size() < 2) {
+            return false;
+        }
+
+        // Comprobar cada estacion y su conexion con la siguiente
+        for (int i = 0; i < estaciones.size() - 1; i++) {
+
+            Estacion actual = estaciones.get(i);
+            Estacion siguiente = estaciones.get(i + 1);
+
+            // Verificar que ambas estaciones pertenezcan al sistema
+            if (buscarEstacion(actual.getId()) == null || buscarEstacion(siguiente.getId()) == null) {
+                return false;
+            }
+
+            // Verificar que exista una conexion directa
+            if (!grafo.existeConexion(actual.getId(), siguiente.getId())) {
+                return false;
+            }
+
+        }
+
+        return true;
+
+    }
+
 }
