@@ -13,6 +13,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import co.edu.udec.model.Estacion;
+import co.edu.udec.model.Ruta;
 
 public class SistemaTransporteServiceTest {
 
@@ -671,6 +672,40 @@ public class SistemaTransporteServiceTest {
 
         assertEquals(0, distancia, 0.001);
         
+    }
+
+    // Comprobar que existan tres rutas iniciales
+    @Test
+    void debeObtenerLasTresRutasIniciales() {
+
+        List<Ruta> rutas = servicio.obtenerRutas();
+
+        assertEquals(3, rutas.size());
+
+    }
+
+    // Comprobar obtener los identificadores de las rutas correctamente
+    @Test
+    void debeObtenerIdentificadoresDeRutasCorrectos() {
+    
+        List<Ruta> rutas = servicio.obtenerRutas();
+
+        assertEquals("R01", rutas.get(0).getId());
+        assertEquals("R02", rutas.get(1).getId());
+        assertEquals("R03", rutas.get(2).getId());
+
+    }
+
+    // Comprobar la modificacion de la lista devuelta no afecte al servicio
+    @Test
+    void noDebePermitirModificarLaListaInternaDeRutas() {
+
+        List<Ruta> rutas = servicio.obtenerRutas();
+
+        rutas.clear();
+
+        assertEquals(3, servicio.obtenerRutas().size());
+
     }
 
 }
