@@ -605,4 +605,72 @@ public class SistemaTransporteServiceTest {
 
     }
 
+    // Comprobar calcular la distancia de un recorrido
+    @Test
+    void debeCalcularDistanciaDeUnCamino() {
+
+        List<String> camino = List.of("E01", "E02", "E05");
+
+        double distancia = servicio.calcularDistanciaCamino(camino);
+
+        assertEquals(7.0, distancia, 0.001);
+
+    }
+
+    // Comprobar rechazar un camino vacio
+    @Test
+    void debeRechazarCaminoVacio() {
+
+        double distancia = servicio.calcularDistanciaCamino(List.of());
+
+        assertEquals(-1, distancia);
+
+    }
+
+    // Comprobar rechazar un camino con valor nulo
+    @Test
+    void debeRechazarCaminoNulo() {
+
+        double distancia = servicio.calcularDistanciaCamino(null);
+
+        assertEquals(-1, distancia);
+
+    }
+
+    // Comprobar rechazar un camino que contenga una estacion inexistente
+    @Test
+    void debeRechazarCaminoConEstacionInexistente() {
+
+        List<String> camino = List.of("E01", "E99");
+
+        double distancia = servicio.calcularDistanciaCamino(camino);
+
+        assertEquals(-1, distancia);
+
+    }
+
+    // Comprobar rechazar un camino sin conexion entre estaciones
+    @Test
+    void debeRechazarCaminoSinConexionEntreEstaciones() {
+
+        List<String> camino = List.of("E01", "E05", "E12");
+
+        double distancia = servicio.calcularDistanciaCamino(camino);
+
+        assertEquals(-1, distancia);
+
+    }
+
+    // Comprobar calcular distancia de una sola estacion
+    @Test
+    void debeCalcularDistanciaDeUnaSolaEstacion() {
+
+        List<String> camino = List.of("E01");
+
+        double distancia = servicio.calcularDistanciaCamino(camino);
+
+        assertEquals(0, distancia, 0.001);
+        
+    }
+
 }
