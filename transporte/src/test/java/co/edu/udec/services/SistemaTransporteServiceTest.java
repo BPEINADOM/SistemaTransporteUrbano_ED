@@ -452,4 +452,83 @@ public class SistemaTransporteServiceTest {
         assertEquals(-1, servicio.obtenerGradosEstacion("E99"));
     }
 
+    // Comprobar que el recorrido BFS visite todas las estaciones de la red
+    @Test
+    void debeRealizarRecorridoBFS() {
+
+        var recorrido = servicio.recorrerRedBFS("E01");
+
+        assertEquals(12, recorrido.size());
+        assertEquals("E01", recorrido.get(0));
+
+        // Ninguna estacion debe aparecer mas de una vez
+        assertEquals(12, recorrido.stream().distinct().count());
+
+    }
+
+    // Comprobar que el recorrido BFS devuelva una lista vacia si la estacion no existe
+    @Test
+    void bfsDebeRechazarUnaEstacionInexistente() {
+        assertTrue(servicio.recorrerRedBFS("E99").isEmpty());
+    }
+
+    // Comprobar que BFS pueda recorrer una estacion que no tenga conexiones
+    @Test
+    void bfsDebeRecorrerUnaEstacionAislada() {
+
+        Estacion nueva = new Estacion(
+            "E13",
+            "Estacion aislada",
+            "Sector de prueba",
+            true
+        );
+
+        assertTrue(servicio.registrarEstacion(nueva, "Z01"));
+
+        var recorrido = servicio.recorrerRedBFS("E13");
+
+        assertEquals(1, recorrido.size());
+        assertEquals("E13", recorrido.get(0));
+
+    }
+
+    // Comprobar que el recorrido DFS visite todas las estaciones de la red
+    @Test
+    void debeRealizarRecorridoDFS() {
+
+        var recorrido = servicio.recorrerRedDFS("E01");
+
+        assertEquals(12, recorrido.size());
+        assertEquals("E01", recorrido.get(0));
+
+        // Ninguna estacion debe aparecer mas de una vez
+        assertEquals(12, recorrido.stream().distinct().count());
+
+    }
+
+    // Comprobar que el recorrido DFS devuelva una lista vacia si la estacion no existe
+    @Test
+    void dfsDebeRechazarUnaEstacionInexistente() {
+        assertTrue(servicio.recorrerRedDFS("E99").isEmpty());
+    }
+
+    // Comprobar que DFS pueda recorrer una estacion que no tenga conexiones
+    @Test
+    void dfsDebeRecorrerUnaEstacionAislada() {
+
+        Estacion nueva = new Estacion(
+            "E13",
+            "Estacion aislada",
+            "Sector de prueba",
+            true
+        );
+
+        assertTrue(servicio.registrarEstacion(nueva, "Z01"));
+
+        var recorrido = servicio.recorrerRedDFS("E13");
+
+        assertEquals(1, recorrido.size());
+        assertEquals("E13", recorrido.get(0));
+
+    }
 }
