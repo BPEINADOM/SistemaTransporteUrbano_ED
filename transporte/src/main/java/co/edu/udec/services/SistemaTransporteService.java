@@ -432,4 +432,19 @@ public class SistemaTransporteService {
 
     }
 
+    // Obtiene las estaciones de una ruta respetando su orden de recorrido
+    public List<Estacion> obtenerEstacionesDeRuta(String idRuta) {
+
+        Ruta ruta = buscarRuta(idRuta);
+
+        // Si la ruta no existe, devuelve una lista vacia
+        if (ruta == null) {
+            return new ArrayList<>();
+        }
+
+        // Devuelve una copia para proteger la ruta original
+        return new ArrayList<>(ruta.getEstaciones());
+
+    }
+
 }
