@@ -315,4 +315,27 @@ public class SistemaTransporteService {
         return new ArrayList<>(rutas);
     }
 
+    // Busca una ruta por su identificador
+    public Ruta buscarRuta(String id) {
+
+        // Validar que el identificador sea valido
+        if (id == null || id.isBlank()) {
+            return null;
+        }
+
+        // Recorrer las rutas registradas
+        for (Ruta ruta : rutas) {
+
+            // Comparar el identificador con cada ruta
+            if (ruta.getId().equals(id)) {
+                return ruta;
+            }
+
+        }
+
+        // Retornar null si no se encontro la ruta
+        return null;
+
+    }
+
 }
