@@ -276,7 +276,7 @@ public class SistemaTransporteServiceTest {
 
             assertNotNull(servicio.getArbol().buscar(id));
             assertTrue(servicio.getGrafo().existeVertice(id));
-            
+
         }
 
     }
@@ -950,6 +950,50 @@ public class SistemaTransporteServiceTest {
         servicio.eliminarEstacion("E13");
 
         assertTrue(servicio.estanSincronizadas());
+
+    }
+
+    // Comprueba que se encuentren todas las rutas que pasan por una estacion
+    @Test
+    void debeObtenerRutasPorEstacion() {
+
+        List<Ruta> rutas = servicio.obtenerRutasPorEstacion("E05");
+
+        assertEquals(3, rutas.size());
+        assertTrue(rutas.stream().anyMatch(ruta -> ruta.getId().equals("R01")));
+        assertTrue(rutas.stream().anyMatch(ruta -> ruta.getId().equals("R02")));
+        assertTrue(rutas.stream().anyMatch(ruta -> ruta.getId().equals("R03")));
+
+    }
+
+    // Comprueba que una estacion utilizada por una sola ruta devuelva esa ruta
+    @Test
+    void debeObtenerUnaSolaRutaPorEstacion() {
+
+        List<Ruta> rutas = servicio.obtenerRutasPorEstacion("E07");
+
+        assertEquals(1, rutas.size());
+        assertEquals("R01", rutas.get(0).getId());
+
+    }
+
+    // Comprueba que una estacion inexistente no devuelva rutas
+    @Test
+    void noDebeObtenerRutasDeUnaEstacionInexistente() {
+
+        List<Ruta> rutas = servicio.obtenerRutasPorEstacion("E99");
+
+        assertTrue(rutas.isEmpty());
+
+    }
+
+    // Comprueba que un identificador nulo o vacio devuelva una lista vacia
+    @Test
+    void debeDevolverListaVaciaConIdentificadorInvalido() {
+
+        assertTrue(servicio.obtenerRutasPorEstacion(null).isEmpty());
+        assertTrue(servicio.obtenerRutasPorEstacion("").isEmpty());
+        assertTrue(servicio.obtenerRutasPorEstacion("   ").isEmpty());
 
     }
 
