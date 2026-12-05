@@ -287,4 +287,24 @@ public class SistemaTransporteService {
 
     }
 
+    // Calcula la distancia total de un recorrido desde el grafo
+    public double calcularDistanciaCamino(List<String> camino) {
+
+        // Comprobar que el camino tenga estaciones
+        if (camino == null || camino.isEmpty()) {
+            return -1;
+        }
+
+        // Verificar que todas las estaciones existan en el sistema
+        for (String id : camino) {
+            if (buscarEstacion(id) == null) {
+                return -1;
+            }
+        }
+
+        // Delegar el calculo de la distancia al grafo
+        return grafo.obtenerDistanciaCamino(camino);
+
+    }
+
 }
