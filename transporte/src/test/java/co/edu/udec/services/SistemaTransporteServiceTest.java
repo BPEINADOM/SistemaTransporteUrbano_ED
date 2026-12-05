@@ -273,4 +273,94 @@ public class SistemaTransporteServiceTest {
         assertFalse(servicio.eliminarEstacion("   "));
     }
 
+    // Comprobar que se pueda buscar una estacion mediante el ID
+    @Test
+    void debeBuscarUnaEstacionPorSuIdentificador() {
+
+        Estacion estacion = servicio.buscarEstacion("E01");
+
+        assertNotNull(estacion);
+        assertEquals("Terminal Norte", estacion.getNombre());
+        assertEquals("E01", estacion.getId());
+
+    }
+
+    // Comprobar que la busqueda devuelva null cuando la estacion no existe
+    @Test
+    void debeDevolverNullCuandoLaEstacionNoExiste() {
+        assertNull(servicio.buscarEstacion("E99"));
+    }
+
+    // Comprobar que la busqueda no devuelva zonas cuando se utiliza su identificador
+    @Test
+    void noDebeBuscarUnaZonaComoEstacion() {
+        assertNull(servicio.buscarEstacion("Z01"));
+    }
+
+    // Comprobar que se rechacen identificadores nulos o vacios en la busqueda
+    @Test
+    void debeValidarElIdentificadorDeBusqueda() {
+        assertNull(servicio.buscarEstacion(null));
+        assertNull(servicio.buscarEstacion(""));
+        assertNull(servicio.buscarEstacion("   "));
+    }
+
+    // Comprobar que se obtengan las estaciones correspondientes a una zona
+    @Test
+    void debeObtenerLasEstacionesDeUnaZona() {
+
+        var estaciones = servicio.obtenerEstacionesPorZona("Z01");
+
+        assertEquals(4, estaciones.size());
+
+        assertTrue(estaciones.stream().anyMatch(e -> e.getId().equals("E01")));
+
+        assertTrue(estaciones.stream().anyMatch(e -> e.getId().equals("E02")));
+
+        assertTrue(estaciones.stream().anyMatch(e -> e.getId().equals("E03")));
+
+        assertTrue(estaciones.stream().anyMatch(e -> e.getId().equals("E04")));
+
+    }
+
+    // Comprobar que una zona inexistente devuelva una lista vacia
+    @Test
+    void debeDevolverListaVaciaParaUnaZonaInexistente() {
+        assertTrue(servicio.obtenerEstacionesPorZona("Z99").isEmpty());
+    }
+
+    // Comprobar que no se utilice una estacion como identificador de una zona
+    @Test
+    void noDebeObtenerEstacionesUsandoUnaEstacionComoZona() {
+        assertTrue(servicio.obtenerEstacionesPorZona("E01").isEmpty());
+    }
+
+    // Comprobar que no se obtenga el listado completo de estaciones registradas
+    @Test
+    void debeObtenerTodasLasEstaciones() {
+
+        var estaciones = servicio.obtenerEstaciones();
+
+        assertEquals(12, estaciones.size());
+
+        for (int i = 1; i <= 12; i++) {
+
+            String id = String.format("E%02d", i);
+
+            assertTrue(estaciones.stream().anyMatch(e -> e.getId().equals(id)));
+
+        }
+
+    }
+
+    // Comprobar que el listado completo no incluya zonas ni la raiz del arbol
+    @Test
+    void elListadoCompletoSoloDebeContenerEstaciones() {
+
+        var estaciones = servicio.obtenerEstaciones();
+
+        assertTrue(estaciones.stream().allMatch(Estacion.class::isInstance));
+        
+    }
+
 }
