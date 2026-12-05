@@ -119,30 +119,34 @@ public class SistemaTransporteService {
     // Elimina una estacion del arbol y del grafo
     public boolean eliminarEstacion(String id) {
 
-        // Validar que el identificador sea correcto
+        // Validar el identificador
         if (id == null || id.isBlank()) {
             return false;
         }
 
-        ElementoJerarquico elemento = arbol.buscar(id);
+        // Buscar la estación en el arbol
+        Estacion estacion = buscarEstacion(id);
 
-        // Comprobar que realmente sea una estacion
-        if (!(elemento instanceof Estacion)) {
+        // Comprobar que la estacion exista
+        if (estacion == null) {
             return false;
         }
 
-        // Comprobar que tambien exista en el grafo
-        if (!grafo.existeVertice(id)) {
-            return false;
+        // Verificar que la estacion no pertenezca a ninguna ruta
+        for (Ruta ruta : rutas) {
+
+            if (ruta.getEstaciones().contains(estacion)) {
+                return false;
+            }
+
         }
 
-        // Eliminar primero la estación del arbol
-        // GeneralTree no permite eliminar nodos con hijos
+        // Eliminar la estacion del arbol
         if (!arbol.eliminar(id)) {
             return false;
         }
 
-        // Eliminar el vertice del grafo y sus conexiones
+        // Eliminar la estacion del grafo
         return grafo.eliminarVertice(id);
 
     }
