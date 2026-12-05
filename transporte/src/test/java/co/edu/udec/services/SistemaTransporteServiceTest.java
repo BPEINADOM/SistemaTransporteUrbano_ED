@@ -796,6 +796,68 @@ public class SistemaTransporteServiceTest {
 
     }
 
-    
+    // Comprobar el calculo de las rutas
+    @Test
+    void debeCalcularDistanciaDeRutaNorteCentro() {
+
+        double distancia = servicio.calcularDistanciaRuta("R01");
+
+        assertEquals(10.2, distancia, 0.001);
+
+    }
+
+    @Test
+    void debeCalcularDistanciaDeRutaCentroSur() {
+
+        double distancia = servicio.calcularDistanciaRuta("R02");
+
+        assertEquals(11.7, distancia, 0.001);
+
+    }
+
+    @Test
+    void debeCalcularDistanciaDeRutaNorteSur() {
+
+        double distancia = servicio.calcularDistanciaRuta("R03");
+
+        assertEquals(18.0, distancia, 0.001);
+
+    }
+
+    // Comprobar rechazar una ruta inexistente
+    @Test
+    void debeRechazarCalculoDeDistanciaDeRutaInexistente() {
+
+        double distancia = servicio.calcularDistanciaRuta("R99");
+
+        assertEquals(-1, distancia);
+
+    }
+
+    // Comprobar rechazar un calculo de distancia con ID nulo
+    @Test
+    void debeRechazarCalculoDeDistanciaConIdNulo() {
+
+        double distancia = servicio.calcularDistanciaRuta(null);
+
+        assertEquals(-1, distancia);
+
+    }
+
+    // Comprobar rechazar un calculo de distancia de ruta invalida
+    @Test
+    void debeRechazarCalculoDeDistanciaDeRutaInvalida() {
+
+        Ruta ruta = servicio.buscarRuta("R01");
+
+        // Retirar la estacion Crespo de la ruta
+        Estacion crespo = servicio.buscarEstacion("E02");
+        ruta.eliminarEstacion(crespo);
+
+        double distancia = servicio.calcularDistanciaRuta("R01");
+
+        assertEquals(-1, distancia);
+
+    }
 
 }
