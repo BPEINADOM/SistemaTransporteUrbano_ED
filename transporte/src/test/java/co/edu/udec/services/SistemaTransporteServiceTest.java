@@ -708,4 +708,46 @@ public class SistemaTransporteServiceTest {
 
     }
 
+    // Comprobar buscar una ruta existente por identificador
+    @Test
+    void debeBuscarRutaPorIdentificador() {
+
+        Ruta ruta = servicio.buscarRuta("R02");
+
+        assertNotNull(ruta);
+        assertEquals("R02", ruta.getId());
+        assertEquals("Centro a Sur", ruta.getNombre());
+
+    }
+
+    // Comprobar el retorno de una ruta inexistente
+    @Test
+    void debeRetornarNullCuandoLaRutaNoExiste() {
+
+        Ruta ruta = servicio.buscarRuta("R99");
+
+        assertNull(ruta);
+
+    }
+
+    // Comprobar rechazar un identificador nulo al buscar una ruta
+    @Test
+    void debeRechazarIdentificadorNuloAlBuscarRuta() {
+
+        Ruta ruta = servicio.buscarRuta(null);
+
+        assertNull(ruta);
+
+    }
+
+    // Comprobar rechazar un identificador vacio al buscar una ruta
+    @Test
+    void debeRechazarIdentificadorVacioAlBuscarRuta() {
+
+        Ruta ruta = servicio.buscarRuta("   ");
+
+        assertNull(ruta);
+
+    }
+
 }
