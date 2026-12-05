@@ -406,4 +406,30 @@ public class SistemaTransporteService {
 
     }
 
+    // Obtiene todas las rutas que incluyen una estacion determinada
+    public List<Ruta> obtenerRutasPorEstacion(String idEstacion) {
+
+        List<Ruta> rutasEncontradas = new ArrayList<>();
+
+        // Verifica que la estacion exista en el sistema
+        Estacion estacion = buscarEstacion(idEstacion);
+
+        if (estacion == null) {
+            return rutasEncontradas;
+        }
+
+        // Recorre las rutas registradas
+        for (Ruta ruta : rutas) {
+
+            // Comprueba si la ruta contiene la estación consultada
+            if (ruta.getEstaciones().contains(estacion)) {
+                rutasEncontradas.add(ruta);
+            }
+
+        }
+
+        return rutasEncontradas;
+
+    }
+
 }
