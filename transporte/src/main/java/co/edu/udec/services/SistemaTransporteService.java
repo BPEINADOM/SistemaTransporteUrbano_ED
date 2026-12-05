@@ -209,4 +209,43 @@ public class SistemaTransporteService {
         return estaciones;
 
     }
+
+    // Obtiene las estaciones conectadas directamente con una estacion determinada
+    public List<String> obtenerVecinos(String id) {
+
+        // Validar que el identificador sea correcto
+        if (buscarEstacion(id) == null || !grafo.existeVertice(id)) {
+            return new ArrayList<>();
+        }
+
+        // Consultar los vecinos directamente en el grafo
+        return grafo.obtenerVecinos(id);
+
+    }
+
+    // Comprueba si existe una conexion directa entre dos estaciones
+    public boolean estanConectadas(String origen, String destino) {
+
+        // Verificar que ambos identificadores correspondan a estaciones registradas
+        if (buscarEstacion(origen) == null || buscarEstacion(destino) == null) {
+            return false;
+        }
+
+        // Consultar la conexion en el grafo
+        return grafo.existeConexion(origen, destino);
+
+    }
+
+    // Obtiene la cantidad de conexiones directas que tiene una estacion
+    public int obtenerGradosEstacion(String id) {
+
+        // Verificar que la estacion este registrada
+        if (buscarEstacion(id) == null) {
+            return -1;
+        }
+
+        return grafo.obtenerGrado(id);
+
+    }
+    
 }
