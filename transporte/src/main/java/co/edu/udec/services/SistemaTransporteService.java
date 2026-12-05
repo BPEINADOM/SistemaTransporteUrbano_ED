@@ -274,4 +274,17 @@ public class SistemaTransporteService {
 
     }
 
+    // Calcula el camino mas corto entre dos caminos utilizando el algoritmo utilizando el algoritmo Dijkstra
+    public List<String> calcularCaminoMasCorto(String origen, String destino) {
+
+        // Comprobar que ambas estaciones existan en el arbol
+        if (buscarEstacion(origen) == null || buscarEstacion(destino) == null) {
+            return new ArrayList<>();
+        }
+
+        // Delegar el calculo del camino mas corto al grafo
+        return grafo.caminoMasCorto(origen, destino);
+
+    }
+
 }
