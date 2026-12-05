@@ -1,5 +1,8 @@
 package co.edu.udec.services;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import co.edu.udec.model.ElementoJerarquico;
 import co.edu.udec.model.Estacion;
 import co.edu.udec.model.Zona;
@@ -138,6 +141,72 @@ public class SistemaTransporteService {
 
         // Eliminar el vertice del grafo y sus conexiones
         return grafo.eliminarVertice(id);
+
+    }
+
+    // Busca una estacion mediante su identificador
+    public Estacion buscarEstacion(String id) {
+
+        // Validar el identificador recibido
+        if (id == null || id.isBlank()) {
+            return null;
+        }
+
+        ElementoJerarquico elemento = arbol.buscar(id);
+
+        // Devolverlo únicamente si corresponde a una estacion
+        if (elemento instanceof Estacion) {
+            return (Estacion) elemento;
+        }
+
+        return null;
+
+    }
+
+    // Obtiene las estaciones pertenencientes a una zona
+    public List<Estacion> obtenerEstacionesPorZona(String idZona) {
+
+        List<Estacion> estaciones = new ArrayList<>();
+
+        if (idZona == null || idZona.isBlank()) {
+            return estaciones;
+        }
+
+        // Comprobar que el elemento exista y sea una zona
+        ElementoJerarquico elemento = arbol.buscar(idZona);
+
+        if (!(elemento instanceof Zona)) {
+            return estaciones;
+        }
+
+        // Obtener los hijos directos de la zona
+        for (ElementoJerarquico hijo : arbol.obtenerHijos(idZona)) {
+
+            if (hijo instanceof Estacion) {
+                estaciones.add((Estacion) hijo);
+            }
+
+        }
+
+        return estaciones;
+
+    }
+
+    // Obtiene todas las estaciones registradas en el arbol
+    public List<Estacion> obtenerEstaciones() {
+        
+        List<Estacion> estaciones = new ArrayList<>();
+
+        // Recorrer todos los elementos del arbol
+        for (ElementoJerarquico elemento : arbol.recorridoBFS()) {
+
+            // Seleccionar unicamente los elementos de tipo Estacion
+            if (elemento instanceof Estacion) {
+                estaciones.add((Estacion) elemento);
+            }
+        }
+
+        return estaciones;
 
     }
 }
