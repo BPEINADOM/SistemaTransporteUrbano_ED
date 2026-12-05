@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -531,4 +533,76 @@ public class SistemaTransporteServiceTest {
         assertEquals("E13", recorrido.get(0));
 
     }
+
+    // Comprobar encontrar un camino entre dos estaciones
+    @Test
+    void debeCalcularCaminoMasCortoEntreEstaciones() {
+
+        List<String> camino = servicio.calcularCaminoMasCorto("E01", "E05");
+
+        assertFalse(camino.isEmpty());
+        assertEquals("E01", camino.get(0));
+        assertEquals("E05", camino.get(camino.size() - 1));
+
+    }
+
+    // Comprobar encontrar el camino de menor distancia
+    @Test
+    void debeEncontrarElCaminoDeMenorDistancia() {
+
+        List<String> camino = servicio.calcularCaminoMasCorto("E01", "E05");
+
+        assertEquals(List.of("E01", "E02", "E05"), camino);
+
+    }
+
+    // Comprobar devolver una lista vacia si el origen no existe
+    @Test
+    void debeRechazarOrigenInexistenteEnCaminoMasCorto() {
+
+        List<String> camino = servicio.calcularCaminoMasCorto("E99", "E05");
+
+        assertTrue(camino.isEmpty());
+
+    }
+
+    // Comprobar devolver una lista vacia si el destino no existe
+    @Test
+    void debeRechazarDestinoInexistenteEnCaminoMasCorto() {
+
+        List<String> camino = servicio.calcularCaminoMasCorto("E01", "E99");
+
+        assertTrue(camino.isEmpty());
+
+    }
+
+    // Comprobar calcular el camino hacia la misma estacion
+    @Test
+    void debeCalcularCaminoHaciaLaMismaEstacion() {
+
+        List<String> camino = servicio.calcularCaminoMasCorto("E01", "E01");
+
+        assertEquals(List.of("E01"), camino);
+
+    }
+
+    // Comprobar devolver una lista vacia si las estaciones no estan conectadas
+    @Test
+    void debeRechazarCaminoEntreEstacionesDesconectadas() {
+
+        Estacion aislada = new Estacion(
+            "E13",
+            "Estacion Aislada",
+            "Zona Norte",
+            true
+        );
+
+        servicio.registrarEstacion(aislada, "Z01");
+
+        List<String> camino = servicio.calcularCaminoMasCorto("E01", "E13");
+
+        assertTrue(camino.isEmpty());
+
+    }
+
 }
