@@ -213,10 +213,19 @@ public class SistemaTransporteServiceTest {
     @Test
     void debeEliminarUnaEstacionDeAmbasEstructuras() {
 
-        assertTrue(servicio.eliminarEstacion("E01"));
+        Estacion nueva = new Estacion(
+            "E13",
+            "Estacion Experimental",
+            "Zona Norte",
+            true
+        );
 
-        assertNull(servicio.getArbol().buscar("E01"));
-        assertFalse(servicio.getGrafo().existeVertice("E01"));
+        servicio.registrarEstacion(nueva, "Z01");
+
+        assertTrue(servicio.eliminarEstacion("E13"));
+
+        assertNull(servicio.getArbol().buscar("E13"));
+        assertFalse(servicio.getGrafo().existeVertice("E13"));
         assertTrue(servicio.estanSincronizadas());
 
     }
@@ -225,11 +234,22 @@ public class SistemaTransporteServiceTest {
     @Test
     void debeEliminarLasConexionesDeLaEstacion() {
 
-        assertTrue(servicio.eliminarEstacion("E02"));
+        Estacion nueva = new Estacion(
+            "E13",
+            "Estacion Experimental",
+            "Zona Norte",
+            true
+        );
 
-        assertFalse(servicio.getGrafo().existeConexion("E01", "E02"));
-        assertFalse(servicio.getGrafo().existeConexion("E02", "E03"));
-        assertFalse(servicio.getGrafo().existeConexion("E02", "E05"));
+        servicio.registrarEstacion(nueva, "Z01");
+
+        servicio.registrarConexion("E13", "E01", 2.0);
+        servicio.registrarConexion("E13", "E02", 3.0);
+
+        assertTrue(servicio.eliminarEstacion("E13"));
+
+        assertFalse(servicio.getGrafo().existeConexion("E13", "E01"));
+        assertFalse(servicio.getGrafo().existeConexion("E13", "E02"));
 
     }
 
@@ -237,17 +257,26 @@ public class SistemaTransporteServiceTest {
     @Test
     void debeConservarLasDemasEstaciones() {
 
-        assertTrue(servicio.eliminarEstacion("E01"));
+        Estacion nueva = new Estacion(
+            "E13",
+            "Estacion Experimental",
+            "Zona Norte",
+            true
+        );
 
-        assertEquals(11, servicio.getGrafo().obtenerVertices().size());
+        servicio.registrarEstacion(nueva, "Z01");
 
-        for (int i = 2; i <= 12; i++) {
-            
+        assertTrue(servicio.eliminarEstacion("E13"));
+
+        assertEquals(12, servicio.getGrafo().obtenerVertices().size());
+
+        for (int i = 1; i <= 12; i++) {
+
             String id = String.format("E%02d", i);
 
             assertNotNull(servicio.getArbol().buscar(id));
             assertTrue(servicio.getGrafo().existeVertice(id));
-
+            
         }
 
     }
@@ -857,6 +886,70 @@ public class SistemaTransporteServiceTest {
         double distancia = servicio.calcularDistanciaRuta("R01");
 
         assertEquals(-1, distancia);
+
+    }
+
+    // Comprobar eliminar una estacion que pertenezca a una ruta
+    @Test
+    void noDebeEliminarEstacionPertenecienteAUnaRuta() {
+
+        boolean resultado = servicio.eliminarEstacion("E02");
+
+        assertFalse(resultado);
+
+        assertNotNull(servicio.buscarEstacion("E02"));
+        assertTrue(servicio.getGrafo().existeVertice("E02"));
+
+    }
+
+    @Test
+    void debeConservarLasRutasCuandoSeRechazaUnaEliminacion() {
+
+        servicio.eliminarEstacion("E02");
+
+        assertEquals(3, servicio.obtenerRutas().size());
+
+        assertNotNull(servicio.buscarRuta("R01"));
+        assertNotNull(servicio.buscarRuta("R02"));
+        assertNotNull(servicio.buscarRuta("R03"));
+
+    }
+
+    @Test
+    void debeEliminarEstacionQueNoPerteneceANingunaRuta() {
+
+        Estacion nueva = new Estacion(
+            "E13",
+            "Estacion Experimental",
+            "Zona Norte",
+            true
+        );
+
+        servicio.registrarEstacion(nueva, "Z01");
+
+        boolean resultado = servicio.eliminarEstacion("E13");
+
+        assertTrue(resultado);
+        assertNull(servicio.buscarEstacion("E13"));
+        assertFalse(servicio.getGrafo().existeVertice("E13"));
+
+    }
+
+    @Test
+    void debeMantenerSincronizadasLasEstructurasAlEliminarEstacion() {
+
+        Estacion nueva = new Estacion(
+            "E13",
+            "Estacion Experimental",
+            "Zona Norte",
+            true
+        );
+
+        servicio.registrarEstacion(nueva, "Z01");
+
+        servicio.eliminarEstacion("E13");
+
+        assertTrue(servicio.estanSincronizadas());
 
     }
 
