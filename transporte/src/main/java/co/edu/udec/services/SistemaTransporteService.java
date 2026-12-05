@@ -378,4 +378,28 @@ public class SistemaTransporteService {
 
     }
 
+    // Calcula la distancia total de una ruta de transporte
+    public double calcularDistanciaRuta(String id) {
+
+        // Comprobar que la ruta exista y sea valida
+        if (!validarRuta(id)) {
+            return -1;
+        }
+
+        // Obtener la ruta registrada
+        Ruta ruta = buscarRuta(id);
+
+        // Crear una lista con los identificadores de las estaciones
+        List<String> camino = new ArrayList<>();
+
+        // Recorrer las estaciones de la ruta
+        for (Estacion estacion : ruta.getEstaciones()) {
+            camino.add(estacion.getId());
+        }
+
+        // Calcular la distancia total del recorrido
+        return calcularDistanciaCamino(camino);
+
+    }
+
 }
