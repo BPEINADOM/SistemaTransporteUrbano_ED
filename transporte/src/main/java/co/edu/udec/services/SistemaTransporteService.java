@@ -247,5 +247,31 @@ public class SistemaTransporteService {
         return grafo.obtenerGrado(id);
 
     }
-    
+
+    // Realiza un recorrido BFS por la red de transporte
+    public List<String> recorrerRedBFS(String inicio) {
+
+        // Comprobar que la estacion inicial exista
+        if (buscarEstacion(inicio) == null) {
+            return new ArrayList<>();
+        }
+
+        // Delegar el recorrido BFS al grafo
+        return grafo.recorridoBFS(inicio);
+
+    }
+
+    // Realiza un recorrido DFS por la red de transporte
+    public List<String> recorrerRedDFS(String inicio) {
+
+        // Comprobar que la estacion inicial exista
+        if (buscarEstacion(inicio) == null) {
+            return new ArrayList<>();
+        }
+
+        // Delegar el recorrido DFS al grafo
+        return grafo.recorridoDFS(inicio);
+
+    }
+
 }
