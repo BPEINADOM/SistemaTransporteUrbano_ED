@@ -997,4 +997,39 @@ public class SistemaTransporteServiceTest {
 
     }
 
+    // Comprueba que se obtengan las estaciones de una ruta en el orden correcto
+    @Test
+    void debeObtenerEstacionesDeUnaRuta() {
+
+        List<Estacion> estaciones = servicio.obtenerEstacionesDeRuta("R01");
+
+        assertEquals(5, estaciones.size());
+        assertEquals("E01", estaciones.get(0).getId());
+        assertEquals("E02", estaciones.get(1).getId());
+        assertEquals("E05", estaciones.get(2).getId());
+        assertEquals("E06", estaciones.get(3).getId());
+        assertEquals("E07", estaciones.get(4).getId());
+        
+    }
+
+    // Comprueba que una ruta inexistente devuelva una lista vacia
+    @Test
+    void debeDevolverListaVaciaParaRutaInexistente() {
+
+        assertTrue(servicio.obtenerEstacionesDeRuta("R99").isEmpty());
+
+    }
+
+    // Comprueba que modificar la lista obtenida no altere la ruta original
+    @Test
+    void debeProtegerLasEstacionesOriginalesDeUnaRuta() {
+
+        List<Estacion> estaciones = servicio.obtenerEstacionesDeRuta("R01");
+
+        estaciones.clear();
+
+        assertEquals(5, servicio.buscarRuta("R01").getEstaciones().size());
+
+    }
+
 }
