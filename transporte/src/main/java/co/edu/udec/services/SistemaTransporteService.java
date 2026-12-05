@@ -5,6 +5,7 @@ import java.util.List;
 
 import co.edu.udec.model.ElementoJerarquico;
 import co.edu.udec.model.Estacion;
+import co.edu.udec.model.Ruta;
 import co.edu.udec.model.Zona;
 import co.edu.udec.structures.graph.Graph;
 import co.edu.udec.structures.tree.GeneralTree;
@@ -19,10 +20,12 @@ public class SistemaTransporteService {
 
     private final GeneralTree arbol;
     private final Graph grafo;
+    private final List<Ruta> rutas;
 
     public SistemaTransporteService() {
         this.arbol = ArbolTransporteFactory.crearArbol();
         this.grafo = RedTransporteFactory.crearGrafo();
+        this.rutas = RutaTransporteFactory.crearRutas(arbol);
     }
 
     // Permite consultar el arbol jerarquico
@@ -305,6 +308,11 @@ public class SistemaTransporteService {
         // Delegar el calculo de la distancia al grafo
         return grafo.obtenerDistanciaCamino(camino);
 
+    }
+
+    // Obtiene todas las rutas registradas en el sistema
+    public List<Ruta> obtenerRutas() {
+        return new ArrayList<>(rutas);
     }
 
 }
