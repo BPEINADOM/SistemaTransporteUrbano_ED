@@ -384,4 +384,32 @@ public class Graph {
         return distanciaTotal;
         
     }
+
+    // Muestra la representacion de la red de transporte utilizando la lista de adyacencia del grafo
+    public void mostrarGrafo() {
+
+        System.out.println("\n===== RED DE CONEXIONES =====");
+
+        // Recorre todas las estaciones registradas en el grafo
+        for (String estacion : adjacencyList.keySet()) {
+
+            System.out.println("\nEstación: " + estacion);
+
+            // Obtiene las conexiones de la estacion actual
+            List<Edge> conexiones = adjacencyList.get(estacion);
+
+            if (conexiones.isEmpty()) {
+                System.out.println("  Sin conexiones");
+                continue;
+            }
+
+            // Muestra cada estacion vecina y su distancia
+            for (Edge conexion : conexiones) {
+                System.out.println(
+                    "  └── " + conexion.getDestino()
+                    + " - " + conexion.getDistancia() + " km"
+                );
+            }
+        }
+    }
 }

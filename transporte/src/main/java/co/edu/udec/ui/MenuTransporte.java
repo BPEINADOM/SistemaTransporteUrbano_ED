@@ -39,6 +39,7 @@ public class MenuTransporte {
             System.out.println("11. Mostrar arbol de transporte");
             System.out.println("12. Recorrer red BFS");
             System.out.println("13. Recorrer red DFS");
+            System.out.println("14. Mostrar grafo de transporte");
             System.out.println("0. Salir");
             System.out.print("Seleccione una opcion: ");
 
@@ -58,6 +59,7 @@ public class MenuTransporte {
                 case 11 -> mostrarArbol();
                 case 12 -> recorrerBFS();
                 case 13 -> recorrerDFS();
+                case 14 -> mostrarGrafo();
                 case 0 -> System.out.println("Finalizando el sistema...");
                 default -> System.out.println("Opcion no valida.");
                 
@@ -244,6 +246,11 @@ public class MenuTransporte {
 
         List<String> recorrido = servicio.recorrerRedDFS(inicio);
         System.out.println("Recorrido DFS: " + recorrido);
+    }
+
+    // Muestra las conexiones de toda la red de transporte
+    private void mostrarGrafo() {
+        servicio.getGrafo().mostrarGrafo();
     }
 
 }
